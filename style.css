@@ -1,0 +1,136 @@
+:root {
+    --dark-bg: #101018; /* Slightly softer than pure black */
+    --gold-accent: #C0A062;
+    --light-text: #F5F5F5;
+    --secondary-text: rgba(245, 245, 245, 0.7);
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* 3D Scene Container */
+.spline-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1; /* Place it behind all other content */
+}
+
+#canvas3d {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.book-now-btn {
+    background-color: transparent;
+    border: 1px solid var(--gold-accent);
+    color: var(--gold-accent);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.book-now-btn:hover {
+    background-color: var(--gold-accent);
+    color: var(--dark-bg);
+}
+
+/* Scrollable Content Sections */
+.scroll-container {
+    width: 100%;
+    position: relative; /* Needed for z-index context */
+}
+
+section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+}
+
+.hero-section {
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 5vw;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    letter-spacing: 1px;
+}
+
+.content-section {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    opacity: 0; /* Hidden by default, animated by JS */
+    transform: translateY(30px); /* Start slightly lower */
+}
+
+.content-section h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--gold-accent);
+}
+
+.content-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--secondary-text);
+}
+
+.final-section {
+    text-align: center;
+}
+
+.final-section h2 {
+    font-family: var(--font-heading);
+    font-size: 4vw;
+}
